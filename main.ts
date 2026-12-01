@@ -2,9 +2,9 @@
 //
 // The bot reads one bar per minute (hello, then a batch per bar) and answers
 // with orders that fill at the next bar's open. It buys only on a confirmed
-// breakout: the latest close above the highest close of the previous 20 bars
+// breakout: the latest close above the highest close of the previous 15 bars
 // with at least +0.10% momentum over 10 bars. While holding, it exits on a
-// 1.5% stop under the entry close or a 2.0% trailing stop under the highest
+// 3.5% stop under the entry close or a 4.0% trailing stop under the highest
 // close seen since entry. After a losing exit it cools down for 240 bars,
 // and a kill switch stops new buys once equity falls 8% from its peak. If no
 // trade has happened by bar 1250 it makes one small trade so the race
@@ -14,11 +14,11 @@
 import { runBars } from './vendor/makefun-bars.ts';
 
 const SYMBOL = 'CBBTC';
-const LOOKBACK = 20;
+const LOOKBACK = 15;
 const MOM_BARS = 10;
 const MOM_MIN = 0.001;
-const STOP = 0.015;
-const TRAIL = 0.02;
+const STOP = 0.035;
+const TRAIL = 0.04;
 const COOLDOWN = 240;
 const KILL_DD = 0.08;
 const FALLBACK_BAR = 1250;
